@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
-import { guides } from "@/lib/articles";
+import { getArticlesByKind } from "@/lib/sanity";
 import { pageMetadata, itemListSchema } from "@/lib/seo";
 import { PageHero } from "@/components/page/page-hero";
 import { ArticleGrid } from "@/components/page/article-view";
@@ -14,7 +14,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/guides",
 });
 
-export default function GuidesPage() {
+export default async function GuidesPage() {
+  const guides = await getArticlesByKind("guide");
+
   return (
     <>
       <PageHero

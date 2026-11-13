@@ -3,10 +3,12 @@ import { absoluteUrl } from "@/lib/seo";
 import { services } from "@/lib/services";
 import { industries } from "@/lib/industries";
 import { caseStudies } from "@/lib/work";
-import { articles, articleHref } from "@/lib/articles";
+import { articleHref } from "@/lib/articles";
+import { getArticles } from "@/lib/sanity";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const articles = await getArticles();
   const entry = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly", lastModified: Date = now) => ({
     url: absoluteUrl(path),
     lastModified,

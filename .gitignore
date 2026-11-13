@@ -1,5 +1,15 @@
+# Dependencies
 /node_modules
+node_modules/
 node_mddules
 /.next
 .next
 
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Sanity Studio
+sanity/node_modules/
+san ity/dist/

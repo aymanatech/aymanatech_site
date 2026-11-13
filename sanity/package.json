@@ -1,0 +1,17 @@
+{
+  "name": "aymana-tech-sanity-studio",
+  "private": true,
+  "scripts": {
+    "dev": "sanity dev --config ./sanity.config.ts",
+    "build": "sanity build --config ./sanity.config.ts",
+    "deploy": "sanity deploy --config ./sanity.config.ts"
+  },
+  "dependencies": {
+    "@sanity/vision": "^3.99.0",
+    "sanity": "^3.99.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}
